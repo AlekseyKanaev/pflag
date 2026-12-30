@@ -322,3 +322,12 @@ func TestGetIPNetSliceNilDefaultElement(t *testing.T) {
 		t.Error("literal <nil> input should remain invalid")
 	}
 }
+
+func TestGetIPNetSliceMissingMask(t *testing.T) {
+	f := NewFlagSet("test", ContinueOnError)
+	f.IPNetSlice("cidrs", []net.IPNet{{IP: net.ParseIP("192.0.2.1")}}, "")
+
+	if _, err := f.GetIPNetSlice("cidrs"); err == nil {
+		t.Error("expected an error for an IP address without a mask")
+	}
+}
